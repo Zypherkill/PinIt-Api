@@ -1,0 +1,134 @@
+/* Bas för alla post-it lappar */
+.postit {
+	width: 160px;
+	min-height: 140px;
+	background-color: var(--color-postit);
+	box-shadow: 2px 4px 6px var(--color-postit-shadow);
+	padding: 12px;
+	border-radius: 4px;
+	font-family: 'Comic Sans MS', cursive, sans-serif;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	cursor: pointer;
+	transform: rotate(var(--rotation, 0deg));
+	transition: transform 0.2s ease;
+	position: relative;
+}
+
+.postit:not(.postit-modal):hover {
+	transform: scale(1.05) rotate(var(--rotation, 0deg));
+}
+
+.postit-modal:hover {
+	transform: rotate(var(--rotation, 0deg));
+}
+
+.postit-modal {
+	width: 500px;
+	min-height: 500px;
+	cursor: default;
+
+	.content {
+		font-size: 2.5rem;
+		padding-left: 1rem;
+	}
+
+	.footer {
+		font-size: 2.3rem;
+		padding-right: 2rem;
+	}
+}
+
+
+.postit-modal .modal-close {
+	position: absolute;
+	top: 8px;
+	right: 12px;
+	background: transparent;
+	border: none;
+	font-size: 1.7rem;
+	cursor: pointer;
+	color: rgba(0, 0, 0, 0.6);
+	font-weight: 900;
+	transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.modal-close:hover {
+	transform: scale(1.2);
+	color: rgba(0, 0, 0, 0.9);
+}
+
+
+.pin {
+	width: 14px;
+	height: 14px;
+	background: var(--color-pin);
+	border-radius: 50%;
+	position: absolute;
+	top: -6px;
+	left: 50%;
+	transform: translateX(-50%);
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+
+.content {
+	flex: 1;
+	font-size: 14px;
+	color: var(--color-text);
+}
+
+
+.footer {
+	border-top: 1px dashed rgba(0, 0, 0, 0.3);
+	margin-top: 8px;
+	padding-top: 4px;
+	text-align: right;
+	display: flex;
+	justify-content: space-between;
+	font-size: 1rem;
+	font-style: italic;
+	color: var(--color-text-muted);
+}
+
+
+.icon-btn {
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	padding: 4px;
+	color: rgba(0, 0, 0, 0.7);
+	transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+	transform: scale(1.15);
+	color: #000;
+}
+
+.icon-btn.close {
+	font-size: 1.4rem;
+	font-weight: bold;
+	line-height: 1;
+}
+
+.postit-modal .modal-actions {
+	position: relative;
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.4rem;
+	margin-bottom: 1rem;
+}
+
+.note-textarea {
+	background: transparent;
+	border: none;
+	font-size: 40px;
+	width: 100%;
+	min-height: 140px;
+	resize: none;
+	outline: none;
+	color: #000;
+	font-family: inherit;
+}

@@ -1,0 +1,97 @@
+org: ${file(./config.yml):aws.org}
+service: PinIt-API
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: eu-north-1
+  httpApi:
+    cors: true
+  iam:
+    role: ${file(./config.yml):aws.role}
+
+functions:
+  createNote:
+    handler: functions/Posts/CreateNote/index.handler
+    events:
+      - httpApi:
+          path: /api/notes
+          method: POST
+
+  changeNote:
+    handler: functions/Posts/ChangeNote/index.handler
+    events:
+      - httpApi:
+          path: /api/notes/{id}
+          method: PUT
+
+  getNotes:
+    handler: functions/Posts/GetNotes/index.handler
+    events:
+      - httpApi:
+          path: /api/notes
+          method: GET
+
+  deleteNote:
+    handler: functions/Posts/DeleteNote/index.handler
+    events:
+      - httpApi:
+          path: /api/notes/{id}
+          method: DELETE
+
+  registerUser:
+    handler: functions/Auth/RegisterUser/index.handler
+    events:
+      - httpApi:
+          path: /api/auth/register
+          method: POST
+
+  loginUser:
+    handler: functions/Auth/LoginUser/index.handler
+    events:
+      - httpApi:
+          path: /api/auth/login
+          method: POST                          
+
+resources:
+  Resources:
+    UsersTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: Users
+        AttributeDefinitions:
+          - AttributeName: userId
+            AttributeType: S
+          - AttributeName: userName
+            AttributeType: S
+        KeySchema:
+          - AttributeName: userId
+            KeyType: HASH
+          - AttributeName: userName
+            KeyType: RANGE
+        BillingMode: PAY_PER_REQUEST
+
+    NotesTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: Notes
+        AttributeDefinitions:
+          - AttributeName: noteId
+            AttributeType: S
+          - AttributeName: userName
+            AttributeType: S
+          - AttributeName: createdAt
+            AttributeType: S
+        KeySchema:
+          - AttributeName: noteId
+            KeyType: HASH
+        BillingMode: PAY_PER_REQUEST
+        GlobalSecondaryIndexes:
+          - IndexName: UserIndex
+            KeySchema:
+              - AttributeName: userName
+                KeyType: HASH
+              - AttributeName: createdAt
+                KeyType: RANGE
+            Projection:
+              ProjectionType: ALL

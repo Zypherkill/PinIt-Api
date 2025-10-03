@@ -1,0 +1,49 @@
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	padding: 4rem 0;
+	gap: 1rem;
+	height: 100vh;
+}
+
+.board {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: flex-start;
+	align-content: flex-start;
+	gap: 1.5rem;
+	background-image: url('../../assets/board.png');
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+	min-width: 1400px;
+	max-width: 1400px;
+	padding: 2rem 1rem;
+	height: 60vh;
+	overflow-y: auto;
+}
+
+/* Media queries för mindre skärmar */
+@media (max-width: 800px) {
+	.board {
+		gap: 10px;
+	}
+}
+
+/* Små skärmar: lite mindre lappar */
+@media (max-width: 436px) {
+	.postit {
+		width: 140px;
+		min-height: 130px;
+	}
+}
+
+@media (max-width: 420px) {
+	.postit {
+		width: 120px;
+		min-height: 130px;
+	}
+
+	.board {
+		gap: 1.5rem;
+	}
+}

@@ -1,0 +1,3 @@
+aws:
+  org: zypherkill
+  role: arn:aws:iam::234438862653:role/BasicLambdaRole
